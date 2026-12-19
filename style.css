@@ -1,0 +1,114 @@
+* { box-sizing: border-box; }
+body { background: #f8f2e8; color: #493443; font: 15px system-ui; margin: 0; }
+main { width: min(94%, 640px); margin: 16px auto; }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+h1 { font-size: 24px; margin: 0; }
+h2 { font-size: 15px; margin: 10px 0 6px; }
+canvas { image-rendering: pixelated; }
+#room { display: block; width: 100%; border: 4px solid #684738; border-radius: 8px; }
+button, #storage span, #bag span {
+    border: 2px solid #b89072;
+    background: #fff9ed;
+    border-radius: 6px;
+    color: inherit;
+    padding: 0;
+}
+button:enabled { cursor: pointer; }
+button:enabled:hover { border-color: #7949a7; background: #efe3ff; }
+#toggle { background: #65478f; color: white; border-color: #493443; padding: 8px 16px; }
+#toggle:hover { background: #805dac; }
+#panel:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background: #eddbc4;
+    padding: 4px 16px 12px;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+.fitting { display: flex; align-items: center; justify-content: space-around; }
+#preview { width: 55%; background: #fff3dc; border-radius: 50%; }
+#equipment { display: grid; gap: 4px; }
+#equipment button { width: 88px; height: 36px; }
+#equipment button:disabled { opacity: .6; }
+#equipment canvas { width: 32px; vertical-align: middle; }
+#storage, #bag { display: grid; gap: 6px; }
+#storage { gap: 4px; }
+#storage > div {
+    display: grid;
+    grid-template-columns: 36px repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    height: 40px;
+}
+#storage strong { align-self: center; font-size: 14px; }
+#storage canvas { width: min(36px, 100%); vertical-align: middle; }
+#bag { grid-template-columns: repeat(6, 1fr); max-width: 400px; }
+#bag span { display: grid; place-items: center; height: 56px; }
+#paintIcon { width: 40px; }
+small { grid-column: 1 / -1; }
+p, small { color: #745849; font-size: 13px; }
+@media (max-width: 530px) {
+    #panel:not([hidden]) { grid-template-columns: 1fr; }
+    #preview { max-width: 160px; }
+}
+#storage .outfitNames { height: 20px; text-align: center; color: #774d43; }
+#actions, #rack:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:8px; }
+#actions:empty { display:none; }
+#actions button, #rack button, #closet > button { padding:5px 9px; }
+#actions strong, #notice { font-size:13px; color:#754e40; }
+#notice:not(:empty) { padding:6px; background:#ffedbf; }
+.wide { grid-column:1/-1; }
+#closet h2 { display:inline-block; margin-right:16px; }
+#closet > div { display:grid; grid-template-columns:36px repeat(8,minmax(0,1fr)); gap:4px; margin-top:4px; align-items:center; font-size:14px; }
+#closet span, #closet div button { height:38px; background:#fff9ed; border:2px solid #b89072; border-radius:5px; }
+#closet canvas, #rack canvas { width:min(32px,100%); vertical-align:middle; }
+#rack h2 { width:100%; }
+#rack canvas { width:26px; }
+#items { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:4px; }
+#items button, #bag button { height:46px; font-size:21px; }
+#bag .selected { border-color:#684396; box-shadow:inset 0 0 0 2px #bc9edb; }
+#paintIcon { width:min(36px,100%); }
+#panel:not([hidden]) { gap:6px; }
+#rack button { padding:4px; }
+@media(max-width:530px) { #items { grid-template-columns:repeat(6,1fr); } }
+#panel[data-mode="衣柜"] ~ *, #panel[data-mode="衣架"] ~ * { display:none; }
+#panel[data-mode="衣柜"], #panel[data-mode="衣架"] { grid-template-columns:1fr; }
+#panel #tips { grid-row:1; margin:8px 0; }
+#panel #rack:not([hidden]) { grid-row:2; padding-bottom:10px; border-bottom:1px solid #be9c77; }
+#rack .dropSlot { display:grid; justify-items:center; min-width:52px; min-height:62px; align-content:end; }
+#rack button:last-child { margin-left:auto; background:#694994; color:white; }
+#panel[data-mode="衣柜"] #storage > div, #panel[data-mode="衣架"] #storage > div { grid-template-columns:36px repeat(4,minmax(0,1fr)); }
+.dropSlot { user-select:none; touch-action:none; }
+button.occupied:enabled { cursor:grab; }
+.moving { opacity:.4; }
+button.dropReady { outline:3px solid #388d79; background:#daf5e8 !important; }
+#dragIcon { position:fixed; pointer-events:none; transform:translate(-50%,-50%); z-index:10; background:#fff7e7; box-shadow:0 3px 12px #42273755; border-radius:8px; padding:4px; font-size:24px; }
+#dragIcon canvas { width:44px; display:block; }
+#climate { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 10px; font-size:13px; }
+#climate select { background:#fff9ed; border:1px solid #b89072; border-radius:5px; padding:4px; color:#493443; }
+#lightState { margin-left:auto; }
+#actions button:disabled { opacity:.5; cursor:default; }
+#room { border:0; border-radius:0; filter:drop-shadow(0 3px 2px #56392942); }
+#touchPad { display:none; }
+@media (any-pointer:coarse), (max-width:760px) {
+    main { margin:8px auto; }
+    main > p { display:none; }
+    #touchPad:not([hidden]) { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:10px 0; }
+    #arrows,#touchActions { display:grid; gap:4px; }
+    #arrows { grid-template-columns:repeat(3,clamp(42px,13vw,56px)); touch-action:none; }
+    #arrows button:first-child { grid-column:2; }
+    #arrows button:nth-child(2) { grid-column:1; }
+    #touchActions { grid-template-columns:repeat(2,clamp(58px,18vw,80px)); }
+    #touchPad button { height:46px; font-size:16px; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; touch-action:none; }
+    #interactKey,#runKey[aria-pressed=true],#touchPad button:active { color:white; background:#65478f; border-color:#493443; }
+    #actions button,#useItem { min-height:36px; }
+    #climate { gap:5px; }
+    #climate select { padding:3px; font-size:13px; }
+    #phonePage textarea,#phonePage input { font-size:16px; }
+}
+@media (max-height:500px) and (orientation:landscape) and (any-pointer:coarse) {
+    main { width:60%; }
+    #arrows,#touchActions { position:fixed; bottom:16px; }
+    #arrows { left:4px; grid-template-columns:repeat(3,40px); }
+    #touchActions { right:4px; grid-template-columns:repeat(2,52px); }
+}

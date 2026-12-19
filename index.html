@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的画室</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="phone.css">
+<main>
+    <header><h1>我的画室 <small id="roomName">卧室兼画室</small></h1><button id="toggle" aria-expanded="false" aria-controls="panel">背包 · Tab</button></header>
+    <div id="climate">
+        <label>时间 <select id="period" aria-label="时间"></select></label>
+        <label>天气 <select id="weather" aria-label="天气"></select></label>
+        <span id="lightState"></span>
+    </div>
+    <canvas id="room" width="400" height="264" aria-label="画室"></canvas>
+    <div id="actions"></div>
+    <div id="notice" role="status"></div>
+    <section id="touchPad" aria-label="触屏操作">
+        <div id="arrows">
+            <button data-key="w" aria-label="向上">▲</button>
+            <button data-key="a" aria-label="向左">◀</button>
+            <button data-key="s" aria-label="向下">▼</button>
+            <button data-key="d" aria-label="向右">▶</button>
+        </div>
+        <div id="touchActions">
+            <button id="interactKey">互动</button>
+            <button id="backKey">返回</button>
+            <button id="runKey" aria-pressed="false">加速</button>
+            <button id="dropKey">丢下</button>
+        </div>
+    </section>
+    <section id="panel" hidden>
+        <div>
+            <h2>我的穿搭</h2>
+            <div class="fitting">
+                <canvas id="preview" width="24" height="24" aria-label="人物预览"></canvas>
+                <div id="equipment"></div>
+            </div>
+        </div>
+        <div>
+            <h2>背包衣物 · 20 格</h2>
+            <div id="storage"></div>
+        </div>
+        <div class="wide" id="closet"></div>
+        <div class="wide" id="rack"></div>
+        <small id="tips"></small>
+        <div class="wide"><h2>通用物品 · 18 格</h2><div id="items"></div></div>
+    </section>
+    <h2>随身栏 <button id="useItem" hidden></button></h2>
+    <div id="bag">
+        <span><canvas id="paintIcon" width="20" height="16" aria-label="颜料" hidden></canvas></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <p>WASD 移动　Shift 加速　E 互动　1–6 选格　F 使用　Q 丢下　Esc 返回</p>
+</main>
+<dialog id="phone" aria-label="手机">
+    <svg class="grip" viewBox="0 0 440 620" aria-hidden="true">
+        <path fill="#e39668" stroke="#693934" stroke-width="5" d="M46 620 L90 492 Q40 413 66 312 L110 245 L314 215 Q372 195 369 245 L379 401 Q354 469 275 523 L260 620Z"/>
+        <path fill="#925584" stroke="#532e50" stroke-width="5" d="M0 620 L61 502 L291 561 L283 620Z"/>
+        <path stroke="#eead8d" stroke-width="9" d="M54 523 L286 582"/>
+    </svg>
+    <div class="device">
+        <div class="screen">
+            <div class="status"><span id="phoneTime"></span><span>▮▮▮ ▰</span></div>
+            <div id="phonePage"></div>
+            <button id="homeKey" aria-label="返回手机桌面"></button>
+        </div>
+        <button id="putAway">收起手机</button>
+    </div>
+    <svg class="grip front" viewBox="0 0 440 620" aria-hidden="true">
+        <g fill="#ffbf91" stroke="#693934" stroke-width="4">
+            <path d="M60 380 Q42 338 57 295 L78 230 Q88 208 104 228 Q114 238 103 283 L96 330 Q128 376 100 409"/>
+            <rect x="335" y="225" width="54" height="42" rx="20"/>
+            <rect x="331" y="268" width="62" height="44" rx="20"/>
+            <rect x="335" y="313" width="54" height="42" rx="20"/>
+            <rect x="341" y="357" width="41" height="38" rx="18"/>
+        </g>
+        <path fill="#ffe0be" d="M77 252 L85 230 Q98 222 102 242 L98 258Z"/>
+    </svg>
+    <svg id="tapHand" viewBox="0 0 178 278" aria-hidden="true">
+        <path stroke="#643939" stroke-width="4" fill="#ffc397" d="M76 274 L60 215 L12 152 Q1 119 27 126 L51 146 L4 32 Q-2 8 15 4 Q29 0 38 22 L73 91 Q90 77 105 97 Q126 88 136 110 Q157 108 166 145 L174 274Z"/>
+        <path fill="#ffe1c5" d="M10 24 Q5 10 18 10 Q28 10 32 27 L16 34Z"/>
+        <path fill="none" stroke="#d98962" stroke-width="4" d="M73 91 L85 120 M105 97 L112 126 M136 110 L140 133"/>
+        <path fill="#95609d" stroke="#643939" stroke-width="4" d="M61 241 L175 210 L176 276 L63 276Z"/>
+    </svg>
+</dialog>
+<script src="character.js"></script>
+<script src="inventory.js"></script><script src="drag.js"></script>
+<script src='room.js'></script>
+<script src="interactions.js"></script><script src="environment.js"></script><script src="reading.js"></script><script src="incidents.js"></script><script src="phone.js"></script><script src="shop.js"></script><script src="apartment.js"></script><script src="home.js"></script><script src="game.js"></script><script src="touch.js"></script>
+</html>
+
+
+
